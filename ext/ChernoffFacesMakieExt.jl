@@ -16,10 +16,10 @@ end
 
 
 function Makie.plot!(cf::Chernoff{<:Tuple{AbstractVector{<:Real}, <:AbstractChernoff}})
-    ranges = cf_ranges(cf[2])
+    ranges = cf_ranges(cf[2][])
     x = lerp.(cf[1][], ranges)
 
-    chernoff_face_makie!(cf, x[], cf[2][])
+    chernoff_face_makie!(cf, x, cf[2][])
 end
 
 function Makie.plot!(chernoff::Chernoff{<:Tuple{AbstractVector{<:Real}}})

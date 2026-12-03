@@ -31,8 +31,8 @@ Compute points on an arc of an ellipse.
 * `θ_2=2π` the angular coordinate of the end of the arc
 * `rot=0.0` optional rotation angle of the ellipse
 """
-function ellipse_arc(x, y, w, h, θ_1=0.0, θ_2=2π, rot=0.0)
-    pts = Point[(w*cos(t), h*sin(t)) for t in LinRange(θ_1,θ_2,100)]
+function ellipse_arc(x, y, w, h, θ_1=0.0, θ_2=2π, rot=0.0, npts=100)
+    pts = Point[(w*cos(t), h*sin(t)) for t in LinRange(θ_1,θ_2,npts)]
     pts_rot = rotate.(pts, rot)
     xy = Point(x,y)
     for i in eachindex(pts_rot)
@@ -48,3 +48,9 @@ end
 
 lerp(t,a,b) = a + t*(b-a)
 lerp(t,ab) = lerp(t, ab[1], ab[2])
+
+function cubic_spline(p, nsteps=100)
+    @assert length(p) >= 4 "Need at least 4 points"
+    pts = Point.(p)
+    return [(1-t)^3 * pts[1] + 3*t*(1-t)^2 * pts[2] + 3*(1-t)*t^2 * pts[3] + t^3 * pts[4] for t in LinRange(0.0, 1.0, nsteps)]
+end
